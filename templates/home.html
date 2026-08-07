@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block title %}
+Home
+{% endblock %}
+
+
+{% block content %}
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <h1>Book Your Journey With Ease</h1>
+
+        <p>
+
+            Find and book buses, flights and hotels across India at the best prices.
+
+        </p>
+
+        <div class="buttons">
+
+            <a href="/bus" class="btn">Book Bus</a>
+
+            <a href="/flight" class="btn">Book Flight</a>
+
+            <a href="/hotel" class="btn">Book Hotel</a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="services">
+
+    <div class="card">
+
+        <img src="{{ url_for('static', filename='images/bus.jpg') }}">
+
+        <h3>Bus Booking</h3>
+
+        <p>Choose from hundreds of buses with comfortable seating.</p>
+
+    </div>
+
+
+    <div class="card">
+
+        <img src="{{ url_for('static', filename='images/flight.jpg') }}">
+
+        <h3>Flight Booking</h3>
+
+        <p>Book domestic flights at affordable prices.</p>
+
+    </div>
+
+
+    <div class="card">
+
+        <img src="{{ url_for('static', filename='images/hotel.jpg') }}">
+
+        <h3>Hotel Booking</h3>
+
+        <p>Discover hotels with the best deals across India.</p>
+
+    </div>
+
+</section>
+
+{% endblock %}
