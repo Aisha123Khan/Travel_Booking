@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}
+Flight Booking Successful
+{% endblock %}
+
+{% block content %}
+
+<div class="bus-container">
+
+    <h1>🎉 Flight Booking Successful</h1>
+
+    <h3>{{ booking.passenger_name }}</h3>
+
+    <p><strong>Flight:</strong> {{ booking.flight_number }}</p>
+
+    <p><strong>Airline:</strong> {{ booking.airline }}</p>
+
+    <p><strong>Route:</strong> {{ booking.source }} → {{ booking.destination }}</p>
+
+    <p><strong>Date:</strong> {{ booking.travel_date }}</p>
+
+    <p><strong>Price:</strong> ₹{{ booking.price }}</p>
+
+    <br>
+
+    <a href="/">
+        <button>Back to Home</button>
+    </a>
+
+</div>
+
+{% endblock %}

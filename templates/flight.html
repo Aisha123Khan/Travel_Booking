@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block title %}
+Flight Booking
+{% endblock %}
+
+{% block content %}
+
+<div class="bus-container">
+
+    <h1>Search Flights</h1>
+
+    <form method="POST" class="search-form">
+
+        <input
+            type="text"
+            name="source"
+            placeholder="Source"
+            required
+        >
+
+        <input
+            type="text"
+            name="destination"
+            placeholder="Destination"
+            required
+        >
+
+        <input
+            type="date"
+            name="date"
+            required
+        >
+
+        <button type="submit">
+            Search
+        </button>
+
+    </form>
+
+    {% if searched %}
+
+        <h2>Available Flights</h2>
+
+        {% if flights %}
+
+            {% for flight in flights %}
+
+            <div class="bus-card">
+
+                <div class="left">
+                    <h3>{{ flight.airline }}</h3>
+                    <p>{{ flight.flight_number }}</p>
+                </div>
+
+                <div class="middle">
+                    <p><strong>{{ flight.source }}</strong> → <strong>{{ flight.destination }}</strong></p>
+                    <p>{{ flight.departure_time }} - {{ flight.arrival_time }}</p>
+                </div>
+
+                <div class="right">
+                    <h3>₹{{ flight.price }}</h3>
+                    <p>{{ flight.available_seats }} Seats Left</p>
+
+                    <a href="/book_flight/{{ flight.id }}">
+                        <button>Book Now</button>
+                    </a>
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <p>No flights found.</p>
+
+        {% endif %}
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

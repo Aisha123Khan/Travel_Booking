@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block title %}
+Hotel Booking
+{% endblock %}
+
+{% block content %}
+
+<div class="bus-container">
+
+<h1>Search Hotels</h1>
+
+<form method="POST" class="search-form">
+
+    <input
+        type="text"
+        name="city"
+        placeholder="Enter City"
+        required
+    >
+
+    <button type="submit">
+        Search
+    </button>
+
+</form>
+
+{% if searched %}
+
+<h2>Available Hotels</h2>
+
+{% if hotels %}
+
+{% for hotel in hotels %}
+
+<div class="bus-card">
+
+    <div class="left">
+        <h3>{{ hotel.hotel_name }}</h3>
+        <p>{{ hotel.city }}</p>
+    </div>
+
+    <div class="middle">
+        <p>{{ hotel.room_type }}</p>
+        <p>{{ hotel.available_rooms }} Rooms Available</p>
+    </div>
+
+    <div class="right">
+        <h3>₹{{ hotel.price_per_night }}</h3>
+
+        <a href="/book_hotel/{{ hotel.id }}">
+            <button>Book Now</button>
+        </a>
+    </div>
+
+</div>
+
+{% endfor %}
+
+{% else %}
+
+<p>No hotels found.</p>
+
+{% endif %}
+
+{% endif %}
+
+</div>
+
+{% endblock %}

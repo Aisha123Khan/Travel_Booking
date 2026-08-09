@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="bus-container">
+
+    <h1>🚌 Bus Booking</h1>
+
+    <form method="POST" class="search-form">
+
+        <input
+            type="text"
+            name="source"
+            placeholder="From"
+            required
+        >
+
+        <input
+            type="text"
+            name="destination"
+            placeholder="To"
+            required
+        >
+
+        <input
+            type="date"
+            name="date"
+            required
+        >
+
+        <button type="submit">
+            Search
+        </button>
+
+    </form>
+
+    {% if searched %}
+
+        <h2>{{ buses|length }} Bus(es) Found</h2>
+
+        {% if buses %}
+
+            {% for bus in buses %}
+
+            <div class="bus-card">
+
+                <div class="left">
+
+                    <h2>{{ bus.bus_name }}</h2>
+
+                    <p>{{ bus.bus_number }}</p>
+
+                    <p>{{ bus.bus_type }}</p>
+
+                </div>
+
+                <div class="middle">
+
+                    <h2>{{ bus.departure_time }}</h2>
+
+                    <p>{{ bus.source }}</p>
+
+                </div>
+
+                <div class="middle">
+
+                    <h2>{{ bus.arrival_time }}</h2>
+
+                    <p>{{ bus.destination }}</p>
+
+                </div>
+
+                <div class="right">
+
+                    <h2>₹{{ bus.price }}</h2>
+
+                    <p>{{ bus.available_seats }} Seats Left</p>
+
+                  <a href="{{ url_for('book', bus_id=bus.id) }}">
+    <button>
+        Book Now
+    </button>
+</a>
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <h3>No buses found.</h3>
+
+        {% endif %}
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

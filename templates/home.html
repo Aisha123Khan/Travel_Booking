@@ -1,73 +1,75 @@
 {% extends "base.html" %}
 
 {% block title %}
-Home
+Home | Travel Booking
 {% endblock %}
-
 
 {% block content %}
 
-<section class="hero">
+<div class="hero">
 
-    <div class="hero-content">
+    <h1>Travel Booking System</h1>
 
-        <h1>Book Your Journey With Ease</h1>
+    <p>
+        Book buses, flights, and hotels quickly and securely from one place.
+    </p>
 
-        <p>
+    <div class="buttons">
+        <a href="/bus">🚌 Book Bus</a>
+        <a href="/flight">✈️ Book Flight</a>
+        <a href="/hotel">🏨 Book Hotel</a>
+    </div>
 
-            Find and book buses, flights and hotels across India at the best prices.
+    <div class="cards">
 
-        </p>
+        <div class="card">
+            <h2>🚌 Bus Booking</h2>
+            <p>
+                Search buses by source, destination, and travel date.
+            </p>
+        </div>
 
-        <div class="buttons">
+        <div class="card">
+            <h2>✈️ Flight Booking</h2>
+            <p>
+                Search domestic flights and book your preferred journey.
+            </p>
+        </div>
 
-            <a href="/bus" class="btn">Book Bus</a>
-
-            <a href="/flight" class="btn">Book Flight</a>
-
-            <a href="/hotel" class="btn">Book Hotel</a>
-
+        <div class="card">
+            <h2>🏨 Hotel Booking</h2>
+            <p>
+                Find hotels at your destination and reserve your stay.
+            </p>
         </div>
 
     </div>
 
-</section>
+    <br><br>
 
+    <h2>Why Choose Us?</h2>
 
-<section class="services">
+    <div class="cards">
 
-    <div class="card">
+        <div class="card">
+            <h2>⚡ Fast Booking</h2>
+            <p>
+                Book your tickets within a few clicks.
+            </p>
+        </div>
 
-        <img src="{{ url_for('static', filename='images/bus.jpg') }}">
-
-        <h3>Bus Booking</h3>
-
-        <p>Choose from hundreds of buses with comfortable seating.</p>
-
+        <div class="card">
+            <h2>💳 Secure Payment</h2>
+            <p>
+                Safe and reliable booking experience.
+            </p>
+        </div>
+        <div class="card">
+            <h2>📍 Easy Travel</h2>
+            <p>
+                Book buses, flights, and hotels from a single platform.
+            </p>
+        </div>
     </div>
-
-
-    <div class="card">
-
-        <img src="{{ url_for('static', filename='images/flight.jpg') }}">
-
-        <h3>Flight Booking</h3>
-
-        <p>Book domestic flights at affordable prices.</p>
-
-    </div>
-
-
-    <div class="card">
-
-        <img src="{{ url_for('static', filename='images/hotel.jpg') }}">
-
-        <h3>Hotel Booking</h3>
-
-        <p>Discover hotels with the best deals across India.</p>
-
-    </div>
-
-</section>
-
+</div>
 {% endblock %}

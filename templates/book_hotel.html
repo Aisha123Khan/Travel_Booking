@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block title %}
+Book Hotel
+{% endblock %}
+
+{% block content %}
+
+<div class="bus-container">
+
+    <h1>Hotel Booking</h1>
+
+    <br>
+
+    <h3>{{ hotel.hotel_name }}</h3>
+
+    <p><strong>City:</strong> {{ hotel.city }}</p>
+
+    <p><strong>Room Type:</strong> {{ hotel.room_type }}</p>
+
+    <p><strong>Price Per Night:</strong> ₹{{ hotel.price_per_night }}</p>
+
+    <br>
+
+    <form method="POST" class="search-form">
+
+        <input
+            type="text"
+            name="name"
+            placeholder="Guest Name"
+            required
+        >
+
+        <input
+            type="email"
+            name="email"
+            placeholder="Email"
+            required
+        >
+
+        <input
+            type="text"
+            name="phone"
+            placeholder="Phone Number"
+            required
+        >
+
+        <label>Check-In Date</label>
+
+        <input
+            type="date"
+            name="check_in"
+            required
+        >
+
+        <label>Check-Out Date</label>
+
+        <input
+            type="date"
+            name="check_out"
+            required
+        >
+
+        <button type="submit">
+            Confirm Booking
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}
